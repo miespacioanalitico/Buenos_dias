@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por el Nuevo Día! Reinicia Tu Mente en Positivo</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Carga de fuentes personalizadas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lora:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de colores cálida y profesional */
+        :root {
+            --color-principal: #C47E5B; /* Naranja Quemado (Títulos y números) */
+            --color-acento: #F8F4E3; /* Beige Arena Claro (Fondo principal) */
+            --color-fondo: #8B9E78; /* Verde Olivo Suave (Detalle) */
+            --color-profundo: #3C5C78; /* Azul Índigo Profundo (Texto del cuerpo) */
+            --color-resaltes: #D1A45B; /* Dorado Suave (Botones y resaltes) */
+        }
+
+        /* Clases de colores personalizados */
+        .text-principal { color: var(--color-principal); }
+        .bg-principal { background-color: var(--color-principal); }
+        .border-principal { border-color: var(--color-principal); }
+
+        .text-acento { color: var(--color-acento); }
+        .bg-acento { background-color: var(--color-acento); }
+        
+        .text-profundo { color: var(--color-profundo); }
+        .bg-profundo { background-color: var(--color-profundo); }
+        
+        .text-resaltes { color: var(--color-resaltes); }
+        .bg-resaltes { background-color: var(--color-resaltes); }
+        
+        /* Fuentes personalizadas */
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-lora { font-family: 'Lora', serif; }
+        .font-open-sans { font-family: 'Open Sans', sans-serif; }
+        
+        /* Estilo para la imagen de fondo: USANDO ARCHIVO LOCAL 'fondo.png' */
+        body {
+            background-image: url('fondo.png'); /* REFERENCIA AL ARCHIVO LOCAL */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* Efecto de vidrio esmerilado más ligero para legibilidad */
+        .frosted-glass {
+            background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco casi opaco */
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        /* Estilo para los botones principales */
+        .btn-action {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-action:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Estilos del modal (mantener para el logo) */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 sm:p-8 bg-acento/50">
+
+    <!-- CAJA DE MÚSICA - Reproductor de audio fijo -->
+    <audio controls autoplay loop class="fixed bottom-4 right-4 w-72 z-50 rounded-xl shadow-lg border-2 border-principal backdrop-blur-sm bg-profundo/10">
+        <!-- RUTA LOCAL: Changes.mp3. Si la música cambia de archivo, la URL en 'src' debe actualizarse -->
+        <source src="Rainforest.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <header class="w-full max-w-2xl text-center mb-8 frosted-glass rounded-3xl shadow-2xl p-8 border-t-4 border-resaltes">
+        <div class="flex justify-center mb-4">
+            <!-- Logo: RUTA LOCAL 'logofinal.png' con fallback -->
+            <img src="logofinal.png" onerror="this.onerror=null;this.src='https://placehold.co/96x96/C47E5B/FFFFFF?text=Logo';" alt="Logo de Alberto Ángeles" class="h-24 cursor-pointer rounded-full transition-transform duration-300 hover:scale-110" onclick="document.getElementById('myModal').style.display='flex'">
+        </div>
+        <h1 class="font-poppins text-4xl sm:text-5xl font-extrabold text-principal mb-3 leading-tight">
+            ¡Gracias por el Nuevo Día! ☀️
+        </h1>
+        <p class="font-lora text-xl text-profundo leading-relaxed font-semibold">
+            Reinicia Tu Mente en Positivo: La ciencia de la gratitud para adolescentes y adultos.
+        </p>
+    </header>
+
+    <main class="w-full max-w-2xl space-y-6">
+        <!-- BLOQUE 1: Elección Consciente -->
+        <div class="frosted-glass p-6 sm:p-8 rounded-3xl shadow-xl border-l-4 border-profundo transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+            <div class="flex items-center mb-4 space-x-4">
+                <div class="w-10 h-10 rounded-full bg-profundo flex items-center justify-center font-poppins font-bold text-acento text-xl shadow-md">1</div>
+                <h2 class="font-lora text-2xl font-bold text-profundo">El Primer Pensamiento</h2>
+            </div>
+            <p class="font-open-sans text-profundo text-base leading-relaxed">
+                Según la **Psicología Cognitiva**, tu primer pensamiento matutino activa tus patrones mentales. Elige conscientemente la **gratitud** para enviar un "comando" positivo a tu cerebro, reemplazando el estrés por la **posibilidad**.
+            </p>
+        </div>
+        
+        <!-- BLOQUE 2: Neuroquímica Positiva -->
+        <div class="frosted-glass p-6 sm:p-8 rounded-3xl shadow-xl border-l-4 border-principal transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+            <div class="flex items-center mb-4 space-x-4">
+                <div class="w-10 h-10 rounded-full bg-principal flex items-center justify-center font-poppins font-bold text-acento text-xl shadow-md">2</div>
+                <h2 class="font-lora text-2xl font-bold text-profundo">Activate</h2>
+            </div>
+            <p class="font-open-sans text-profundo text-base leading-relaxed">
+                Practicar la gratitud es un ejercicio mental que está científicamente ligado a la liberación de neurotransmisores del **bienestar** (Dopamina, Serotonina). Estás creando una base química para la felicidad. ¡Haz de esto un hábito diario!
+            </p>
+        </div>
+
+        <!-- BLOQUE 3: Perspectiva y Afrontamiento -->
+        <div class="frosted-glass p-6 sm:p-8 rounded-3xl shadow-xl border-l-4 border-resaltes transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-2xl">
+            <div class="flex items-center mb-4 space-x-4">
+                <div class="w-10 h-10 rounded-full bg-resaltes flex items-center justify-center font-poppins font-bold text-profundo text-xl shadow-md">3</div>
+                <h2 class="font-lora text-2xl font-bold text-profundo">Estructura</h2>
+            </div>
+            <p class="font-open-sans text-profundo text-base leading-relaxed">
+                Una actitud inicial positiva te equipa mejor para los desafíos. Al decir **"Estoy listo/a"**, preparas tu mente no para evitar problemas, sino para **afrontarlos con más recursos** y menos ansiedad. ¡La actitud es la herramienta más poderosa!
+            </p>
+        </div>
+    </main>
+
+    <!-- Sección de Video o Contenido Adicional -->
+    <div class="w-full max-w-2xl mt-8 frosted-glass rounded-3xl shadow-2xl p-8">
+        <h2 class="font-poppins text-3xl font-bold text-principal text-center mb-4">Recurso para Profundizar:</h2>
+        <div class="aspect-w-16 aspect-h-9">
+            <!-- Video de YouTube: Usando un video general de apoyo para reemplazar el enlace de Drive eliminado -->
+            <iframe class="w-full aspect-video rounded-xl shadow-lg" src="https://www.youtube.com/embed/FQmsAzvPqyQ?si=z_Y-bQakZrjY5f3u" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+    
+    <section id="terapia" class="w-full max-w-2xl mt-8 frosted-glass rounded-3xl p-8 shadow-2xl text-center border-b-4 border-fondo">
+        <h2 class="font-lora text-3xl md:text-4xl font-bold text-profundo mb-3">¿Necesitas ayuda para empezar?</h2>
+        <p class="font-open-sans text-profundo text-base mb-3">La terapia es el espacio seguro para reestructurar pensamientos limitantes y cultivar una mentalidad de bienestar.</p>
+        <p class="font-open-sans text-principal text-sm font-bold">Ofrecemos soporte en áreas de: Estrés, Ansiedad, Baja Autoestima, Impulsividad y Desafíos de la Adolescencia.</p>
+    </section>
+
+    <!-- FOOTER con BOTONES y REDES SOCIALES -->
+    <footer class="w-full max-w-2xl text-center mt-8 py-8 px-4 rounded-3xl shadow-2xl bg-profundo/95 text-acento">
+        
+        <p class="font-open-sans text-lg mb-4 font-bold text-resaltes">
+            ¡Tu bienestar mental es la prioridad! Empieza hoy.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6">
+            <!-- BOTÓN DE WHATSAPP (Ajustado a tono de acción) -->
+            <a href="https://wa.me/527226540066?text=Hola,%20quisiera%20pedir%20informes%20sobre%20la%20consulta%20para%20trabajar%20el%20pensamiento%20positivo%20y%20la%20gratitud." target="_blank" class="inline-flex items-center justify-center bg-resaltes hover:bg-principal text-profundo font-extrabold py-3 px-8 rounded-full shadow-xl btn-action text-lg">
+                <i class="fab fa-whatsapp mr-2 text-2xl"></i> Agenda tu Consulta Hoy
+            </a>
+        </div>
+
+        <div class="font-open-sans text-base mb-4 text-acento">
+            #Gratitud #PensamientoPositivo #SaludMental #Psicología
+        </div>
+        
+        <p class="font-open-sans text-base mb-4 text-acento">Lic Alberto Ángeles - Psicología & Bienestar</p>
+
+        <!-- CRÉDITOS DE LA MÚSICA ACTUALIZADOS -->
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://www.facebook.com/profile.php?id=100086022831324" target="_blank" class="text-acento hover:text-principal transition-colors duration-300">
+                <i class="fab fa-facebook-f fa-2x"></i>
+            </a>
+            <a href="https://www.instagram.com/psi.albertoangeles/" target="_blank" class="text-acento hover:text-principal transition-colors duration-300">
+                <i class="fab fa-instagram fa-2x"></i>
+            </a>
+            <a href="https://youtube.com/@AlbertoAngelesPsi" target="_blank" class="text-acento hover:text-principal transition-colors duration-300">
+                <i class="fab fa-youtube fa-2x"></i>
+            </a>
+        </div>
+        
+        <p class="font-open-sans text-sm opacity-60 text-acento/70">
+            Obra: Selva - Música de https://www.fiftysounds.com/es/
+        </p>
+    </footer>
+
+    <!-- MODAL para el logo -->
+    <div id="myModal" class="modal" onclick="closeModal()">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01" src="logofinal.png" onerror="this.onerror=null;this.src='https://placehold.co/700x400/C47E5B/FFFFFF?text=Logo+Ampliado';" alt="Logo de Alberto Ángeles ampliado">
+    </div>
+
+    <script>
+        // Función para cerrar el modal
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+
+        // Cierre del modal al hacer clic fuera de la imagen
+        const modal = document.getElementById('myModal');
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
